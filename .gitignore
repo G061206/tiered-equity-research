@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.pyo
+*.skill
+.DS_Store
+scripts/api_key.txt
+*.env
+.env
