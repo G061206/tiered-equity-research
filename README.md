@@ -1,8 +1,8 @@
 # tiered-equity-research
 
 一个面向 OpenClaw / Codex 类智能体的结构化股票研究技能。
-
 这个 skill 主要用于：上市公司研究、财报跟踪、投资备忘录、同行比较，以及带明确估值框架的研报写作。
+建议连接Obsidian等Markdown笔记软件使用
 
 ## 这个 skill 能做什么
 
