@@ -1,23 +1,23 @@
 # tiered-equity-research
 
-A structured equity research skill for OpenClaw / Codex-style agents.
+一个面向 OpenClaw / Codex 类智能体的结构化股票研究技能。
 
-This skill is designed for listed-company research, earnings follow-ups, investment memos, peer comparison, and valuation-driven writeups with explicit source discipline.
+这个 skill 主要用于：上市公司研究、财报跟踪、投资备忘录、同行比较，以及带明确估值框架的研报写作。
 
-## What this skill does
+## 这个 skill 能做什么
 
-- Prioritizes a strict source hierarchy:
-  - **Tier 1**: company IR pages, earnings releases, annual/quarterly reports, SEC / exchange filings
-  - **Tier 2**: Finnhub, Alpha Vantage
-  - **Tier 3**: StockAnalysis-like finance sites and web search for corroboration only
-- Chooses valuation methods based on company type instead of forcing one default model
-- Supports both:
-  - **brief research notes**
-  - **expanded full reports**
-- Encourages professional research wording in conclusions and final judgments
-- Includes first-use gating for Finnhub setup and output-depth clarification rules
+- 强制执行分层来源体系：
+  - **Tier 1**：公司 IR 页面、财报新闻稿、年报/季报、SEC / 交易所披露
+  - **Tier 2**：Finnhub、Alpha Vantage
+  - **Tier 3**：StockAnalysis 类财经网站与网页搜索，仅用于辅助佐证
+- 根据公司类型选择合适的估值方法，而不是对所有公司套同一套模型
+- 同时支持：
+  - **简版 research note**
+  - **详细版 / 完整研报**
+- 要求在结论、总结和最终判断部分尽量使用更专业的研报措辞
+- 内置首次使用时的 Finnhub 配置检查，以及研报深度前置澄清规则
 
-## Repository structure
+## 仓库结构
 
 ```text
 .
@@ -34,58 +34,60 @@ This skill is designed for listed-company research, earnings follow-ups, investm
     └── valuation_models.py
 ```
 
-## Key behavior
+## 关键行为说明
 
-### 1. Source discipline
+### 1. 来源纪律
 
-The skill is built around a hard rule: material claims should be anchored in official sources whenever possible.
+这个 skill 的核心原则之一是：**重要结论尽量锚定官方来源**。只要 Tier 1 能覆盖，就不要让低等级来源决定核心判断。
 
-### 2. Flexible report structure
+### 2. 研报结构可扩展，不机械套模板
 
-The default template is treated as a **minimum coverage checklist**, not a rigid visible outline. For complex names or `完整研报` requests, the skill can expand into a fuller sell-side-style structure.
+默认模板被视为**核心覆盖清单**，不是必须逐字照搬的显性目录。
 
-### 3. First-use setup gate
+如果标的更复杂，或者用户明确要求 `完整研报`，skill 会扩展为更接近卖方研报的完整结构。
 
-On first use, or when Finnhub readiness is unknown, the skill should first ask the user to confirm/configure the Finnhub API before relying on Finnhub-backed Tier 2 data.
+### 3. 首次使用前会检查 Finnhub 配置
 
-### 4. Clarification before drafting
+在首次调用、或 Finnhub 是否已配置不明确时，skill 会先要求用户确认 / 配置 Finnhub API，再使用 Finnhub 支撑 Tier 2 数据。
 
-If the request is underspecified, the skill should clarify:
-- the intended company / ticker
-- whether the user wants a **简版** or **详细版 / 完整研报**
+### 4. 起草前先做必要澄清
 
-## Data dependencies
+如果用户请求信息不完整，skill 会先澄清：
+- 目标公司 / ticker 是否准确
+- 用户要的是 **简版** 还是 **详细版 / 完整研报**
+
+## 数据依赖
 
 ### Finnhub
 
-The related Finnhub workflow expects a local API key to be configured outside this repo.
+相关 Finnhub 工作流要求 API key 在本仓库外部配置好。
 
-Supported configuration paths:
-- environment variable: `FINNHUB_API_KEY`
-- local file: `skills/finnhub-stock/scripts/api_key.txt`
+支持两种方式：
+- 环境变量：`FINNHUB_API_KEY`
+- 本地文件：`skills/finnhub-stock/scripts/api_key.txt`
 
 ### Alpha Vantage
 
-The helper script supports:
-- environment variable: `ALPHAVANTAGE_API_KEY`
-- local workspace config via `config/mcporter.json`
+辅助脚本支持：
+- 环境变量：`ALPHAVANTAGE_API_KEY`
+- 本地 workspace 配置：`config/mcporter.json`
 
-## Security note
+## 安全说明
 
-Do **not** commit API keys or local secrets to this repository.
+**不要**把 API key 或本地敏感配置提交到这个仓库。
 
-This repo should contain only:
-- the skill instructions
-- references
-- helper scripts
+这个仓库应只包含：
+- skill 说明文件
+- references 文档
+- 辅助脚本
 
-It should not contain:
-- API keys
-- `.env` files
-- local config with embedded secrets
-- generated cache files
+不应包含：
+- API key
+- `.env` 文件
+- 带密钥的本地配置
+- 缓存或生成文件
 
-## Typical use cases
+## 典型使用场景
 
 - `做一篇 INTC 完整研报`
 - `分析 NVDA 最新财报影响`
@@ -93,10 +95,10 @@ It should not contain:
 - `给我一篇详细的美股公司研究报告`
 - `判断某只股票当前估值是否合理`
 
-## Packaging
+## 打包
 
-If you want to build a `.skill` artifact locally, package the skill from the skill directory with OpenClaw's packaging script.
+如果你想在本地生成 `.skill` 文件，请在 skill 目录下使用 OpenClaw 的打包脚本进行打包。
 
 ## License
 
-No license specified yet.
+暂未指定许可证。
